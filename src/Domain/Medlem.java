@@ -2,54 +2,51 @@
 package Domain;
 
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.ArrayList;
 
 public class Medlem {
 
-    private int memberId;
     private String name;
-    private String adress;
-    private Medlemsskab medlemsskab;
-    private LocalDate birthDate;
-    private ArrayList<svømmeDisciplin> disciplins;
+    private String adresse;
+    private int medlemNummer;
+    private LocalDate birthdate;
+    private AktivitetsType aktivitetsType;
 
-    public Medlem(int memberId, String name, String adress,
-                  LocalDate birthDate, Medlemsskab medlemsskab) {
-
-        this.memberId = memberId;
+    public Medlem(String name, String adresse, int medlemNummer, LocalDate birthdate, AktivitetsType aktivitetsType) {
         this.name = name;
-        this.adress = adress;
-        this.birthDate = birthDate;
-        this.medlemsskab = medlemsskab;
-
-        disciplins = new ArrayList<>();
+        this.adresse = adresse;
+        this.medlemNummer = medlemNummer;
+        this.birthdate = birthdate;
+        this.aktivitetsType = aktivitetsType;
     }
 
-    public int getMemberId() {
-        return memberId;
+    public int age() {
+
+        int age;
+        age = Period.between(birthdate,LocalDate.now()).getYears();
+        return age;
     }
 
-    public LocalDate getBirthDate() {
-        return birthDate;
-    }
-
-    public String getAdress() {
-        return adress;
-    }
 
     public String getName() {
         return name;
     }
 
-    public int getAge() {
-        // TODO: Beregn alder fra birthDate
-        throw new UnsupportedOperationException("TODO");
+    public String getAdresse() {
+        return adresse;
     }
 
-    public boolean isJunior() {
-        // TODO: Undersøg om medlemmet er under 18 år
-        throw new UnsupportedOperationException("TODO");
+    public int getMedlemNummer() {
+        return medlemNummer;
     }
 
-    // TODO: Tilføj discipliner for konkurrencesvømmere
+    public LocalDate getBirthdate() {
+        return birthdate;
+    }
+
+    public AktivitetsType getAktivitetsType() {
+        return aktivitetsType;
+    }
 }
+

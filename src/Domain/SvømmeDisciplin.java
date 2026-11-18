@@ -1,6 +1,6 @@
 package Domain;
 
-public enum svømmeDisciplin {
+public enum SvømmeDisciplin {
     BUTTERFLY,
     CRAWL,
     RYGCRAWL,
