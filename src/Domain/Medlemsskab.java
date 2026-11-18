@@ -4,11 +4,11 @@ package Domain;
 public class Medlemsskab {
 
     private medlemsType medlemsType;
-    private aktivitetsType aktivitetsType;
+    private AktivitetsType aktivitetsType;
     private boolean paid;
 
     public Medlemsskab(medlemsType medlemsType,
-                       aktivitetsType aktivitetsType) {
+                       AktivitetsType aktivitetsType) {
 
         this.medlemsType = medlemsType;
         this.aktivitetsType = aktivitetsType;
