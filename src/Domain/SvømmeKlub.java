@@ -14,13 +14,13 @@ public class SvømmeKlub {
         nextMemberId = 1;
     }
 
-    public void addMedlem(String name, String adresse, int medlemNummer, LocalDate birthdate, AktivitetsType aktivitetsType) {
-        Medlem medlem = new Medlem(name, adresse, medlemNummer, birthdate, aktivitetsType);
+    public void addMedlem(String name, String adresse, int medlemNummer, LocalDate birthdate, AktivitetsType aktivitetsType,LocalDate indmeldelesesDato) {
+        Medlem medlem = new Medlem(name, adresse, medlemNummer, birthdate, aktivitetsType , indmeldelesesDato);
         medlemmer.add(medlem);
     }
 
-    public void removeMedlem(String name, String adresse, int medlemNummer, LocalDate birthdate, AktivitetsType aktivitetsType) {
-        Medlem medlem = new Medlem(name, adresse, medlemNummer, birthdate, aktivitetsType);
+    public void removeMedlem(String name, String adresse, int medlemNummer, LocalDate birthdate, AktivitetsType aktivitetsType , LocalDate indmeldelesesDato) {
+        Medlem medlem = new Medlem(name, adresse, medlemNummer, birthdate, aktivitetsType , indmeldelesesDato);
         medlemmer.remove(medlem);
     }
 
@@ -84,6 +84,8 @@ public class SvømmeKlub {
     public ArrayList<Medlem> getMedlemmer() {
         return medlemmer;
     }
+
+
 
 
     public Medlem findMedlemById(int memberId) {

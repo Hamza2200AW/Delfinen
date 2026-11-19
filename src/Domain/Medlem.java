@@ -12,13 +12,15 @@ public class Medlem {
     private int medlemNummer;
     private LocalDate birthdate;
     private AktivitetsType aktivitetsType;
+    private LocalDate indmeldelesesDato;
 
-    public Medlem(String name, String adresse, int medlemNummer, LocalDate birthdate, AktivitetsType aktivitetsType) {
+    public Medlem(String name, String adresse, int medlemNummer, LocalDate birthdate, AktivitetsType aktivitetsType,LocalDate indmeldelesesDato) {
         this.name = name;
         this.adresse = adresse;
         this.medlemNummer = medlemNummer;
         this.birthdate = birthdate;
         this.aktivitetsType = aktivitetsType;
+        this.indmeldelesesDato = indmeldelesesDato;
     }
 
     public int age() {
@@ -31,6 +33,10 @@ public class Medlem {
 
     public String getName() {
         return name;
+    }
+
+    public LocalDate getIndmeldelesesDato() {
+        return indmeldelesesDato;
     }
 
     public String getAdresse() {

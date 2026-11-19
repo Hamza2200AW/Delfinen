@@ -1,6 +1,6 @@
 package Domain;
 
-public enum betalingsForhold {
+public enum BetalingsForhold {
     UNGDOMSSVØMMERE(1000),
     SENIORSVØMMERE(1600),
     PASSIVT(500),
@@ -8,7 +8,7 @@ public enum betalingsForhold {
 
     private int pris;
 
-    betalingsForhold(int pris) {
+    BetalingsForhold(int pris) {
         this.pris = pris;
     }
 

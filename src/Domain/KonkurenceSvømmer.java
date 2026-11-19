@@ -12,4 +12,16 @@ public class KonkurenceSvømmer {
         this.træner = træner;
         this.svømmeDisciplin = svømmeDisciplin;
     }
+
+    public String getHold() {
+        return hold;
+    }
+
+    public String getTræner() {
+        return træner;
+    }
+
+    public SvømmeDisciplin getSvømmeDisciplin() {
+        return svømmeDisciplin;
+    }
 }
