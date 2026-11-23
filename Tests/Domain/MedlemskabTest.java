@@ -1,6 +1,9 @@
 package Domain;
 
 import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MedlemskabTest
@@ -9,7 +12,8 @@ public class MedlemskabTest
     void testNytMedlemskabIkkeBetalt() {
         Medlemsskab medlemskab = new Medlemsskab(
                 medlemsType.AKTIV,
-                AktivitetsType.MOTIONIST
+                ActivityType.MOTIONIST,
+                LocalDate.now()
         );
 
         assertFalse(medlemskab.isPaid());

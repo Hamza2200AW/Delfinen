@@ -6,6 +6,7 @@ import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+
 public class MedlemTest {
 
     @Test
@@ -18,7 +19,8 @@ public class MedlemTest {
                 "Køge",
                 1,
                 dato,
-                AktivitetsType.MOTIONIST
+                ActivityType.MOTIONIST,
+                LocalDate.now()
         );
 
         assertNotNull(medlem);
@@ -29,7 +31,8 @@ public class MedlemTest {
         Medlem medlem = new Medlem(
                 "Peter", "Køge", 1,
                 LocalDate.of(2005, 5, 15),
-                AktivitetsType.MOTIONIST
+                ActivityType.MOTIONIST,
+                LocalDate.now()
         );
 
         assertEquals("Peter", medlem.getName());
@@ -39,7 +42,9 @@ public class MedlemTest {
         Medlem medlem = new Medlem(
                 "Sara", "Greve", 2,
                 LocalDate.now().minusYears(17),
-                AktivitetsType.MOTIONIST
+                ActivityType.MOTIONIST,
+                LocalDate.now()
+
         );
 
         assertNotNull(medlem);
@@ -49,13 +54,15 @@ public class MedlemTest {
         Medlem medlem1 = new Medlem(
                 "Peter", "Køge", 1,
                 LocalDate.of(2005, 5, 15),
-                AktivitetsType.MOTIONIST
+                ActivityType.MOTIONIST,
+                LocalDate.now()
         );
 
         Medlem medlem2 = new Medlem(
                 "Sara", "Greve", 2,
                 LocalDate.of(2008, 8, 20),
-                AktivitetsType.MOTIONIST
+                ActivityType.MOTIONIST,
+                LocalDate.now()
         );
 
         assertNotSame(medlem1, medlem2);
