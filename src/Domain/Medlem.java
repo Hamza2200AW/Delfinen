@@ -3,24 +3,24 @@ package Domain;
 
 import java.time.LocalDate;
 import java.time.Period;
-import java.util.ArrayList;
 
 public class Medlem {
 
     private String name;
-    private String adresse;
-    private int medlemNummer;
+    private String address;
+    private int membershipNumber;
     private LocalDate birthdate;
-    private AktivitetsType aktivitetsType;
-    private LocalDate indmeldelesesDato;
+    private ActivityType activityType;
+    private LocalDate registrationDato;
 
-    public Medlem(String name, String adresse, int medlemNummer, LocalDate birthdate, AktivitetsType aktivitetsType,LocalDate indmeldelesesDato) {
+
+    public Medlem(String name, String adresse, int membershipNumber, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato) {
         this.name = name;
-        this.adresse = adresse;
-        this.medlemNummer = medlemNummer;
+        this.address = adresse;
+        this.membershipNumber = membershipNumber;
         this.birthdate = birthdate;
-        this.aktivitetsType = aktivitetsType;
-        this.indmeldelesesDato = indmeldelesesDato;
+        this.activityType = activityType;
+        this.registrationDato = registrationDato;
     }
 
     public int age() {
@@ -35,24 +35,24 @@ public class Medlem {
         return name;
     }
 
-    public LocalDate getIndmeldelesesDato() {
-        return indmeldelesesDato;
+    public LocalDate getRegistrationDato() {
+        return registrationDato;
     }
 
-    public String getAdresse() {
-        return adresse;
+    public String getAddress() {
+        return address;
     }
 
-    public int getMedlemNummer() {
-        return medlemNummer;
+    public int getMembershipNumber() {
+        return membershipNumber;
     }
 
     public LocalDate getBirthdate() {
         return birthdate;
     }
 
-    public AktivitetsType getAktivitetsType() {
-        return aktivitetsType;
+    public ActivityType getActivityType() {
+        return activityType;
     }
 }
 

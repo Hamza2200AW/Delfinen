@@ -20,4 +20,32 @@ public class StævneResultat {
         this.dato = dato;
         this.stævneNavn = stævneNavn;
     }
+
+    public Medlem getMedlem() {
+        return medlem;
+    }
+
+    public SvømmeDisciplin getSvømmeDisciplin() {
+        return svømmeDisciplin;
+    }
+
+    public double getSvømmeTid() {
+        return svømmeTid;
+    }
+
+    public int getDistance() {
+        return distance;
+    }
+
+    public int getPlacering() {
+        return placering;
+    }
+
+    public LocalDate getDato() {
+        return dato;
+    }
+
+    public String getStævneNavn() {
+        return stævneNavn;
+    }
 }

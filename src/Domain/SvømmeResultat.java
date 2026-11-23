@@ -14,4 +14,20 @@ public class SvømmeResultat {
         this.dato = dato;
         this.time = time;
     }
+
+    public Medlem getMedlem() {
+        return medlem;
+    }
+
+    public SvømmeDisciplin getSvømmeDisciplin() {
+        return svømmeDisciplin;
+    }
+
+    public LocalDate getDato() {
+        return dato;
+    }
+
+    public double getTime() {
+        return time;
+    }
 }

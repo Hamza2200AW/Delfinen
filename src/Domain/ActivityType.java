@@ -1,6 +1,6 @@
 package Domain;
 
-public enum AktivitetsType {
+public enum ActivityType {
     PASSIVE,
     AKTIV,
     RESTANCE,

@@ -5,27 +5,27 @@ import java.util.ArrayList;
 
 public class medlemsBetaling {
 
-    private BetalingsForhold betalingsForhold;
+    private PaymentTerms paymentTerms;
     private Medlem medlem;
-    private LocalDate datoForBetaling;
-    private AktivitetsType aktivitetsType;
-    private boolean isBetalt;
-    private LocalDate betalingsFrist;
+    private LocalDate dateOfPayment;
+    private ActivityType activityType;
+    private boolean isPaid;
+    private LocalDate paymentDeadline;
     private SvømmeKlub svømmeKlub;
 
 
-    public medlemsBetaling(Medlem medlem, BetalingsForhold betalingsForhold, LocalDate datoForBetaling, AktivitetsType aktivitetsType, boolean isBetalt, SvømmeKlub svømmeKlub) {
-        this.betalingsForhold = betalingsForhold;
-        this.datoForBetaling = datoForBetaling;
-        this.aktivitetsType = aktivitetsType;
-        this.isBetalt = false;
+    public medlemsBetaling(Medlem medlem, PaymentTerms paymentTerms, LocalDate dateOfPayment, ActivityType activityType, boolean isPaid, SvømmeKlub svømmeKlub) {
+        this.paymentTerms = paymentTerms;
+        this.dateOfPayment = dateOfPayment;
+        this.activityType = activityType;
+        this.isPaid = false;
         this.svømmeKlub = svømmeKlub;
         this.medlem = medlem;
-        this.betalingsFrist = beregnBetalingsFrist(medlem.getIndmeldelesesDato());
+        this.paymentDeadline = beregnBetalingsFrist(medlem.getRegistrationDato());
 
     }
-    public LocalDate beregnBetalingsFrist(LocalDate indmeldelesesDato){
-        return indmeldelesesDato.plusYears(1);
+    public LocalDate beregnBetalingsFrist(LocalDate registrationDato){
+        return registrationDato.plusYears(1);
     }
 
     public double totalIndkomst() {
@@ -34,24 +34,24 @@ public class medlemsBetaling {
         double senioresPris = 0;
         double passivesPris = 0;
         double over60ÅrsPris = 0;
-        ungdommesPris = ungdommesPris + svømmeKlub.getUngdomSvømmeres().size() * BetalingsForhold.UNGDOMSSVØMMERE.getPris();
-        senioresPris = senioresPris + (svømmeKlub.getSeniorSvømmeres()).size() * BetalingsForhold.SENIORSVØMMERE.getPris();
-        passivesPris = passivesPris + svømmeKlub.getPassives().size() * BetalingsForhold.PASSIVT.getPris();
-        over60ÅrsPris = over60ÅrsPris + svømmeKlub.getOver60Års().size() * BetalingsForhold.OVER60ÅR.getPris();
+        ungdommesPris = ungdommesPris + svømmeKlub.getUngdomSvømmeres().size() * PaymentTerms.UNGDOMSSVØMMERE.getPrice();
+        senioresPris = senioresPris + (svømmeKlub.getSeniorSvømmeres()).size() * PaymentTerms.SENIORSVØMMERE.getPrice();
+        passivesPris = passivesPris + svømmeKlub.getPassives().size() * PaymentTerms.PASSIVT.getPrice();
+        over60ÅrsPris = over60ÅrsPris + svømmeKlub.getOver60Års().size() * PaymentTerms.OVER60ÅR.getPrice();
         totalPris = totalPris + ungdommesPris + senioresPris + passivesPris + over60ÅrsPris;
         return totalPris;
     }
 
-    public BetalingsForhold getBetalingsForhold() {
-        return betalingsForhold;
+    public PaymentTerms getPaymentTerms() {
+        return paymentTerms;
     }
 
-    public LocalDate getDatoForBetaling() {
-        return datoForBetaling;
+    public LocalDate getDateOfPayment() {
+        return dateOfPayment;
     }
 
-    public AktivitetsType getAktivitetsType() {
-        return aktivitetsType;
+    public ActivityType getActivityType() {
+        return activityType;
     }
 
 
@@ -59,18 +59,18 @@ public class medlemsBetaling {
         return svømmeKlub;
     }
 
-    public boolean isBetalt() {
-        return isBetalt;
+    public boolean isPaid() {
+        return isPaid;
     }
 
-    public void setBetalt(boolean betalt) {
+    public void setPaid(boolean paid) {
 
-        isBetalt = betalt;
+        isPaid = paid;
     }
 
     public boolean isNotPaid() {
 
-        return !isBetalt && LocalDate.now().isAfter(betalingsFrist);
+        return !isPaid && LocalDate.now().isAfter(paymentDeadline);
     }
 
     public ArrayList<Medlem> getRestance() {

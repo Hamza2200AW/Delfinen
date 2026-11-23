@@ -1,3 +1,5 @@
+import Domain.Medlem;
+
 public class Main
 
 {
