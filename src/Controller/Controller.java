@@ -1,8 +1,11 @@
 
 package Controller;
 
+import Domain.ActivityType;
 import Domain.Medlem;
 import Domain.SvømmeKlub;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Controller {
@@ -17,6 +20,11 @@ public class Controller {
         return svømmeKlub.getMedlemmer();
     }
 
-    // TODO: Opret nyt medlem
-    // TODO: Find medlem via ID
+    public void addMedlem(String name, String address, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato){
+        svømmeKlub.addMedlem(name, address,birthdate, activityType, registrationDato);
+    }
+    public void removeMedlem(String name, String address, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato){
+        svømmeKlub.addMedlem(name, address,birthdate, activityType, registrationDato);
+    }
+
 }
