@@ -23,6 +23,9 @@ public class Medlem {
         this.registrationDato = registrationDato;
     }
 
+    public Medlem(medlemsType medlemsType, ActivityType activityType, LocalDate now) {
+    }
+
     public int age() {
 
         int age;
@@ -53,6 +56,10 @@ public class Medlem {
 
     public ActivityType getActivityType() {
         return activityType;
+    }
+
+    public boolean isPaid() {
+        return false;
     }
 }
 

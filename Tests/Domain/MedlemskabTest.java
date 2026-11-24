@@ -10,12 +10,12 @@ public class MedlemskabTest
 {
     @Test
     void testNytMedlemskabIkkeBetalt() {
-        Medlemsskab medlemskab = new Medlemsskab(
+        Medlem medlem = new Medlem(
                 medlemsType.AKTIV,
                 ActivityType.MOTIONIST,
                 LocalDate.now()
         );
 
-        assertFalse(medlemskab.isPaid());
+        assertFalse(medlem.isPaid());
     }
 }
