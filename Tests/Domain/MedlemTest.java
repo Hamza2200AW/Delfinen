@@ -69,4 +69,15 @@ public class MedlemTest {
         assertEquals("Peter", medlem1.getName());
         assertEquals("Sara", medlem2.getName());
     }
+    @Test
+    void testNytMedlemskabIkkeBetalt() {
+        Medlem medlem = new Medlem(
+                medlemsType.AKTIV,
+                ActivityType.MOTIONIST,
+                LocalDate.now()
+        );
+
+        assertFalse(medlem.isPaid());
+    }
 }
+
