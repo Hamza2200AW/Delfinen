@@ -1,64 +1,62 @@
 package datasource;
 
-import Domain.ActivityType;
-import Domain.Medlem;
-import Domain.SvømmeKlub;
-
+import domainmodel.Movie;
+import domainmodel.MovieCollection;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
-
 
 public class FileHandler {
     private String fileName;
 
-    public FileHandler(String fileName){
+    public FileHandler(String fileName) {
         this.fileName = fileName;
     }
 
-    public boolean saveSwimmerToFile(SvømmeKlub svømmere) throws FileNotFoundException{
+    public boolean saveMoviesToFile(MovieCollection movies)
+            throws FileNotFoundException {
         PrintStream output = new PrintStream(new File(fileName));
         System.out.println("ToDo: gem til filen: " + fileName);
-        ArrayList<Medlem> list = svømmere.getMedlemmer();
-
-        for (Medlem m : list){
-
-            output.println(m.getMembershipNumber() + ";"
-                    + m.getName() + ";"
-                    + m.getRegistrationDato() + ";" + m.getActivityType() + ";"
-                    );
-
+        ArrayList<Movie> list = movies.getMovies();
+        for (Movie m : list) {
+            output.println(
+                    m.getTitle() + ";" +
+                    m.getDirector() + ";" +
+                    m.getYearCreated() + ";" +
+                    m.getLengthInMinutes() + ";" +
+                    m.getIsInColor() + ";" +
+                    m.getGenre());
         }
         output.close();
         return true;
-
     }
 
-    public SvømmeKlub readSwimmerFromFile() throws FileNotFoundException {
+    public MovieCollection readMovieFromFile()
+            throws FileNotFoundException {
         Scanner input = new Scanner(new File(fileName));
-        SvømmeKlub result = new SvømmeKlub();
-        while (input.hasNextLine()){
+        MovieCollection result = new MovieCollection();
+        while (input.hasNextLine()) {
             String line = input.nextLine();
-            if(line.isBlank()){
+            if (line.isBlank()) {
                 continue;
-            }
-            String[] opdeler = line.split(";");
-            String Name = opdeler[0];
-            String Address = opdeler[1];
-            int membershipNumber = Integer.parseInt(opdeler[2]);
-            String ActivityType = opdeler[3];
-            LocalDate birthday = LocalDate.parse(opdeler[4]);
-            ActivityType activity = Domain.ActivityType.valueOf(opdeler[5]);
-            LocalDate registrationsDate = LocalDate.parse(opdeler[6]);
 
-            result.addMedlem(Name, Address, birthday, activity, registrationsDate);
+            }
+            String[] date = line.split(";");
+            String title = date[0];
+            String director = date[1];
+            int yearCreated = Integer.parseInt(date[2]);
+            int lengthInMinutes = Integer.parseInt(date[3]);
+            boolean inColor = Boolean.parseBoolean(date[4]);
+            String genre = date[5];
+            result.addMovie(title, director, yearCreated, inColor, lengthInMinutes, genre);
         }
         input.close();
         return result;
+
     }
 
 }
+
