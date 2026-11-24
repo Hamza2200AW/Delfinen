@@ -1,0 +1,66 @@
+package datasource;
+
+import Domain.ActivityType;
+import Domain.Medlem;
+import Domain.SvømmeKlub;
+
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintStream;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Scanner;
+
+
+public class FileHandler {
+    private String fileName;
+
+    public FileHandler(String fileName){
+        this.fileName = fileName;
+    }
+
+    public boolean saveSwimmerToFile(SvømmeKlub svømmere) throws FileNotFoundException{
+        PrintStream output = new PrintStream(new File(fileName));
+        System.out.println("ToDo: gem til filen: " + fileName);
+        ArrayList<Medlem> list = svømmere.getMedlemmer();
+
+        for (Medlem m : list){
+
+            output.println(m.getMembershipNumber() + ";"
+                    + m.getName() + ";"
+                    + m.getRegistrationDato() + ";" + m.getActivityType() + ";"
+                    );
+
+        }
+        output.close();
+        return true;
+
+    }
+
+    public SvømmeKlub readSwimmerFromFile() throws FileNotFoundException {
+        Scanner input = new Scanner(new File(fileName));
+        SvømmeKlub result = new SvømmeKlub();
+        while (input.hasNextLine()){
+            String line = input.nextLine();
+            if(line.isBlank()){
+                continue;
+            }
+            String[] opdeler = line.split(";");
+            String Name = opdeler[0];
+            String Address = opdeler[1];
+            int membershipNumber = Integer.parseInt(opdeler[2]);
+            String ActivityType = opdeler[3];
+            LocalDate birthday = LocalDate.parse(opdeler[4]);
+            ActivityType activity = Domain.ActivityType.valueOf(opdeler[5]);
+            LocalDate registrationsDate = LocalDate.parse(opdeler[6]);
+
+
+            result.addMedlem(Name, Address, membershipNumber, ActivityType, birthday, activity, registrationsDate);
+        }
+        input.close();
+        return result;
+    }
+
+}
