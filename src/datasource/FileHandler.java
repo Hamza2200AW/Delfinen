@@ -10,7 +10,6 @@ import java.io.FileNotFoundException;
 import java.io.PrintStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.Scanner;
 
 
@@ -56,8 +55,7 @@ public class FileHandler {
             ActivityType activity = Domain.ActivityType.valueOf(opdeler[5]);
             LocalDate registrationsDate = LocalDate.parse(opdeler[6]);
 
-
-            result.addMedlem(Name, Address, membershipNumber, ActivityType, birthday, activity, registrationsDate);
+            result.addMedlem(Name, Address, birthday, activity, registrationsDate);
         }
         input.close();
         return result;
